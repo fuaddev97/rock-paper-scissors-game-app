@@ -12,161 +12,174 @@ const cpuChoice = () => {
     return random;
 }
 
+let time = (ms) => {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
 
+rock.addEventListener("click", async () => {
+    try{
+    user.innerHTML = `<i class="fa-regular fa-hand-back-fist"></i>`;
+    cpu.innerHTML = `<i class="fa-regular fa-hand-back-fist"></i>`;
+    userFist.style.display = "none";
+    cpuFist.style.display = "none"; 
+    cpuChoice();
+    
+    user.classList.add('user-on-click');
+    cpu.classList.add('cpu-on-click');
+    statusQ.innerText = "Wait...";
+    rock.style.pointerEvents = "none";
+    paper.style.pointerEvents = "none";
+    scissors.style.pointerEvents = "none";
+    
+    await time(2000);    
+    user.classList.remove("user-on-click");
+    cpu.classList.remove("cpu-on-click");
+    
+    if (random === 1) {
+       userFist.innerText = "Rock";
+       cpuFist.innerText = "Rock";
+       statusQ.innerText = "Draw!";
+       userFist.style.display = "block";
+       cpuFist.style.display = "block"; 
+       rock.style.pointerEvents = "auto";
+       paper.style.pointerEvents = "auto";
+       scissors.style.pointerEvents = "auto";
+    } else if (random === 2) {
+        cpu.innerHTML = `<i class="fa-regular fa-hand"></i>`;
+        userFist.innerText = "Rock";
+        cpuFist.innerText = "Paper";
+        statusQ.innerText = "cpu won!";
+        userFist.style.display = "block";
+        cpuFist.style.display = "block";
+        rock.style.pointerEvents = "auto";
+        paper.style.pointerEvents = "auto";
+        scissors.style.pointerEvents = "auto";
+    } else if (random === 3 )  {
+       cpu.innerHTML = `<i class="fa-regular fa-hand-scissors"></i>`;
+       userFist.innerText = "Rock";
+       cpuFist.innerText = "Scissors";
+       statusQ.innerText = "user won!";
+       userFist.style.display = "block";
+       cpuFist.style.display = "block"; 
+       rock.style.pointerEvents = "auto";
+       paper.style.pointerEvents = "auto";
+       scissors.style.pointerEvents = "auto";
+    }
 
-// rock.addEventListener("click", () => {
-//     user.innerHTML = `<i class="fa-regular fa-hand-back-fist"></i>`;
-//     cpu.innerHTML = `<i class="fa-regular fa-hand-back-fist"></i>`;
-//     userFist.style.display = "none";
-//     cpuFist.style.display = "none"; 
-//     cpuChoice();
-//     window.requestAnimationFrame(() => {
- 
-//         user.classList.add('user-on-click');
-//         cpu.classList.add('cpu-on-click');
-//         statusQ.innerText = "Wait...";
-//         rock.style.pointerEvents = "none";
-//         paper.style.pointerEvents = "none";
-//         scissors.style.pointerEvents = "none";
-//     });
-//     user.classList.remove("user-on-click");
-//     cpu.classList.remove("cpu-on-click");
-//     setTimeout( () => {
-//     if (random === 1) {
-//        userFist.innerText = "Rock";
-//        cpuFist.innerText = "Rock";
-//        statusQ.innerText = "Draw!";
-//        userFist.style.display = "block";
-//        cpuFist.style.display = "block"; 
-//        rock.style.pointerEvents = "auto";
-//        paper.style.pointerEvents = "auto";
-//        scissors.style.pointerEvents = "auto";
-//     } else if (random === 2) {
-//         cpu.innerHTML = `<i class="fa-regular fa-hand"></i>`;
-//         userFist.innerText = "Rock";
-//         cpuFist.innerText = "Paper";
-//         statusQ.innerText = "cpu won!";
-//         userFist.style.display = "block";
-//         cpuFist.style.display = "block";
-//         rock.style.pointerEvents = "auto";
-//         paper.style.pointerEvents = "auto";
-//         scissors.style.pointerEvents = "auto";
-//     } else if (random === 3 )  {
-//        cpu.innerHTML = `<i class="fa-regular fa-hand-scissors"></i>`;
-//        userFist.innerText = "Rock";
-//        cpuFist.innerText = "Scissors";
-//        statusQ.innerText = "user won!";
-//        userFist.style.display = "block";
-//        cpuFist.style.display = "block"; 
-//        rock.style.pointerEvents = "auto";
-//        paper.style.pointerEvents = "auto";
-//        scissors.style.pointerEvents = "auto";
-//     }
-// }, 2000);
-// });
+    } catch (error) {
+        console.log(error);
+    }
+});
 
-// paper.addEventListener("click", () => {
-//     user.innerHTML = `<i class="fa-regular fa-hand-back-fist"></i>`;
-//     cpu.innerHTML = `<i class="fa-regular fa-hand-back-fist"></i>`;
-//     userFist.style.display = "none";
-//     cpuFist.style.display = "none"; 
-//     cpuChoice();
-//     window.requestAnimationFrame(() => {
-//         user.classList.add('user-on-click');
-//         cpu.classList.add('cpu-on-click');
-//         statusQ.innerText = "Wait...";
-//         rock.style.pointerEvents = "none";
-//         paper.style.pointerEvents = "none";
-//         scissors.style.pointerEvents = "none";
-//     });
-//     user.classList.remove("user-on-click");
-//     cpu.classList.remove("cpu-on-click");
-//     setTimeout( () => {
-//     if (random === 1) {
-//        user.innerHTML = `<i class="fa-regular fa-hand"></i>`;
-//        userFist.innerText = "Paper";
-//        cpuFist.innerText = "Rock";
-//        statusQ.innerText = "user won!";
-//        userFist.style.display = "block";
-//        cpuFist.style.display = "block"; 
-//        rock.style.pointerEvents = "auto";
-//        paper.style.pointerEvents = "auto";
-//        scissors.style.pointerEvents = "auto";
-//     } else if (random === 2) {
-//         user.innerHTML = `<i class="fa-regular fa-hand"></i>`;
-//         cpu.innerHTML = `<i class="fa-regular fa-hand"></i>`;
-//         userFist.innerText = "Paper";
-//         cpuFist.innerText = "Paper";
-//         statusQ.innerText = "Draw!";
-//         userFist.style.display = "block";
-//         cpuFist.style.display = "block";
-//         rock.style.pointerEvents = "auto";
-//         paper.style.pointerEvents = "auto";
-//         scissors.style.pointerEvents = "auto";
-//     } else if (random === 3 )  {
-//        user.innerHTML = `<i class="fa-regular fa-hand"></i>`;
-//        cpu.innerHTML = `<i class="fa-regular fa-hand-scissors"></i>`;
-//        userFist.innerText = "Paper";
-//        cpuFist.innerText = "Scissors";
-//        statusQ.innerText = "cpu won!";
-//        userFist.style.display = "block";
-//        cpuFist.style.display = "block"; 
-//        rock.style.pointerEvents = "auto";
-//        paper.style.pointerEvents = "auto";
-//        scissors.style.pointerEvents = "auto";
-//     }
-// }, 2000);
-// });
+paper.addEventListener("click", async() => {
+    try {
+    user.innerHTML = `<i class="fa-regular fa-hand-back-fist"></i>`;
+    cpu.innerHTML = `<i class="fa-regular fa-hand-back-fist"></i>`;
+    userFist.style.display = "none";
+    cpuFist.style.display = "none"; 
+    cpuChoice();
+    user.classList.add('user-on-click');
+    cpu.classList.add('cpu-on-click');
+    statusQ.innerText = "Wait...";
+    rock.style.pointerEvents = "none";
+    paper.style.pointerEvents = "none";
+    scissors.style.pointerEvents = "none";
+    
 
-// scissors.addEventListener("click", () => {
-//     user.innerHTML = `<i class="fa-regular fa-hand-back-fist"></i>`;
-//     cpu.innerHTML = `<i class="fa-regular fa-hand-back-fist"></i>`;
-//     userFist.style.display = "none";
-//     cpuFist.style.display = "none"; 
-//     cpuChoice();
-//     window.requestAnimationFrame(() => {
-//         user.classList.add('user-on-click');
-//         cpu.classList.add('cpu-on-click');
-//         statusQ.innerText = "Wait...";
-//         rock.style.pointerEvents = "none";
-//         paper.style.pointerEvents = "none";
-//         scissors.style.pointerEvents = "none";
-//     });
-//     user.classList.remove("user-on-click");
-//     cpu.classList.remove("cpu-on-click");
-//     setTimeout( () => {
-//     if (random === 1) {
-//        user.innerHTML = `<i class="fa-regular fa-hand-scissors"></i>`;
-//        userFist.innerText = "Scissors";
-//        cpuFist.innerText = "Rock";
-//        statusQ.innerText = "cpu won!";
-//        userFist.style.display = "block";
-//        cpuFist.style.display = "block"; 
-//        rock.style.pointerEvents = "auto";
-//        paper.style.pointerEvents = "auto";
-//        scissors.style.pointerEvents = "auto";
-//     } else if (random === 2) {
-//         user.innerHTML = `<i class="fa-regular fa-hand-scissors"></i>`;
-//         cpu.innerHTML = `<i class="fa-regular fa-hand"></i>`;
-//         userFist.innerText = "Scissors";
-//         cpuFist.innerText = "Paper";
-//         statusQ.innerText = "user won!";
-//         userFist.style.display = "block";
-//         cpuFist.style.display = "block";
-//         rock.style.pointerEvents = "auto";
-//         paper.style.pointerEvents = "auto";
-//         scissors.style.pointerEvents = "auto";
-//     } else if (random === 3 )  {
-//        user.innerHTML = `<i class="fa-regular fa-hand-scissors"></i>`;
-//        cpu.innerHTML = `<i class="fa-regular fa-hand-scissors"></i>`;
-//        userFist.innerText = "Scissors";
-//        cpuFist.innerText = "Scissors";
-//        statusQ.innerText = "Draw!";
-//        userFist.style.display = "block";
-//        cpuFist.style.display = "block"; 
-//        rock.style.pointerEvents = "auto";
-//        paper.style.pointerEvents = "auto";
-//        scissors.style.pointerEvents = "auto";
-//     }
-// }, 2000);
-// });
+    await time(2000);
+    user.classList.remove("user-on-click");
+    cpu.classList.remove("cpu-on-click");
+    
+    if (random === 1) {
+       user.innerHTML = `<i class="fa-regular fa-hand"></i>`;
+       userFist.innerText = "Paper";
+       cpuFist.innerText = "Rock";
+       statusQ.innerText = "user won!";
+       userFist.style.display = "block";
+       cpuFist.style.display = "block"; 
+       rock.style.pointerEvents = "auto";
+       paper.style.pointerEvents = "auto";
+       scissors.style.pointerEvents = "auto";
+    } else if (random === 2) {
+        user.innerHTML = `<i class="fa-regular fa-hand"></i>`;
+        cpu.innerHTML = `<i class="fa-regular fa-hand"></i>`;
+        userFist.innerText = "Paper";
+        cpuFist.innerText = "Paper";
+        statusQ.innerText = "Draw!";
+        userFist.style.display = "block";
+        cpuFist.style.display = "block";
+        rock.style.pointerEvents = "auto";
+        paper.style.pointerEvents = "auto";
+        scissors.style.pointerEvents = "auto";
+    } else if (random === 3 )  {
+       user.innerHTML = `<i class="fa-regular fa-hand"></i>`;
+       cpu.innerHTML = `<i class="fa-regular fa-hand-scissors"></i>`;
+       userFist.innerText = "Paper";
+       cpuFist.innerText = "Scissors";
+       statusQ.innerText = "cpu won!";
+       userFist.style.display = "block";
+       cpuFist.style.display = "block"; 
+       rock.style.pointerEvents = "auto";
+       paper.style.pointerEvents = "auto";
+       scissors.style.pointerEvents = "auto";
+    }
+} catch (error) {
+    console.log(error);     
+  }
+});
+
+scissors.addEventListener("click", async () => {
+    try {
+    user.innerHTML = `<i class="fa-regular fa-hand-back-fist"></i>`;
+    cpu.innerHTML = `<i class="fa-regular fa-hand-back-fist"></i>`;
+    userFist.style.display = "none";
+    cpuFist.style.display = "none"; 
+    cpuChoice();
+    user.classList.add('user-on-click');
+    cpu.classList.add('cpu-on-click');
+    statusQ.innerText = "Wait...";
+    rock.style.pointerEvents = "none";
+    paper.style.pointerEvents = "none";
+    scissors.style.pointerEvents = "none";
+    
+    await time(2000);
+    user.classList.remove("user-on-click");
+    cpu.classList.remove("cpu-on-click");
+    
+    if (random === 1) {
+       user.innerHTML = `<i class="fa-regular fa-hand-scissors"></i>`;
+       userFist.innerText = "Scissors";
+       cpuFist.innerText = "Rock";
+       statusQ.innerText = "cpu won!";
+       userFist.style.display = "block";
+       cpuFist.style.display = "block"; 
+       rock.style.pointerEvents = "auto";
+       paper.style.pointerEvents = "auto";
+       scissors.style.pointerEvents = "auto";
+    } else if (random === 2) {
+        user.innerHTML = `<i class="fa-regular fa-hand-scissors"></i>`;
+        cpu.innerHTML = `<i class="fa-regular fa-hand"></i>`;
+        userFist.innerText = "Scissors";
+        cpuFist.innerText = "Paper";
+        statusQ.innerText = "user won!";
+        userFist.style.display = "block";
+        cpuFist.style.display = "block";
+        rock.style.pointerEvents = "auto";
+        paper.style.pointerEvents = "auto";
+        scissors.style.pointerEvents = "auto";
+    } else if (random === 3 )  {
+       user.innerHTML = `<i class="fa-regular fa-hand-scissors"></i>`;
+       cpu.innerHTML = `<i class="fa-regular fa-hand-scissors"></i>`;
+       userFist.innerText = "Scissors";
+       cpuFist.innerText = "Scissors";
+       statusQ.innerText = "Draw!";
+       userFist.style.display = "block";
+       cpuFist.style.display = "block"; 
+       rock.style.pointerEvents = "auto";
+       paper.style.pointerEvents = "auto";
+       scissors.style.pointerEvents = "auto";
+    }
+    } catch (error) {
+    console.log(error);     
+  }
+});
